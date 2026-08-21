@@ -395,11 +395,14 @@ binds {
     XF86AudioPrev        allow-when-locked=true { spawn-sh "playerctl previous"; }
     XF86AudioNext        allow-when-locked=true { spawn-sh "playerctl next"; }
 
-    // Example brightness key mappings for brightnessctl.
-    // You can use regular spawn with multiple arguments too (to avoid going through "sh"),
-    // but you need to manually put each argument in separate "" quotes.
-    XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
+    // Brightness key mappings for brightnessctl.
+    // Explicitly target the primary screen backlight (acpi_video0) to avoid controlling the touchbar backlight.
+    XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--device=acpi_video0" "set" "+10%"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--device=acpi_video0" "set" "10%-"; }
+
+    // Keyboard backlight brightness key mappings.
+    XF86KbdBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--device=:white:kbd_backlight" "set" "+10%"; }
+    XF86KbdBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--device=:white:kbd_backlight" "set" "10%-"; }
 
     // Open/close the Overview: a zoomed-out view of workspaces and windows.
     // You can also move the mouse into the top-left hot corner,
